@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Peluncur AI Video & Konten (Edisi Lengkap 50+ Tools)</title>
+    <!-- Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Konfigurasi Tailwind untuk mendukung mode gelap berbasis class dan font Inter
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sembunyikan scrollbar pada bar filter horizontal di layar kecil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Transisi halus untuk perubahan tema */
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- ========================================================= -->
+    <!-- HEADER / NAVBAR STICKY                                    -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo, Judul & Penghitung Total -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 text-white shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                                AI Video &amp; Konten <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400">Launcher</span>
+                            </h1>
+                            <span id="headerTotalBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
+                                52 Alat AI
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Edisi Lengkap 50+ Tools &bull; Video, Avatar, Animasi, Suara &amp; Skrip</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex items-center gap-2">
+                    <!-- Tombol Buka Panel Naskah 60 Detik -->
+                    <button id="btnOpenScript" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500/25 border border-violet-200 dark:border-violet-500/30 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span>Naskah 60 Detik</span>
+                    </button>
+
+                    <!-- Tombol + Tambah AI -->
+                    <button id="btnOpenAddModal" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/25 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span class="hidden sm:inline">Tambah AI</span>
+                    </button>
+
+                    <!-- Tombol Unduh HTML -->
+                    <button id="btnDownloadHtml" type="button" title="Unduh Aplikasi HTML Mandiri" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-cyan-600 hover:bg-slate-100 dark:text-slate-200 dark:hover:text-cyan-400 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span class="hidden md:inline">Unduh HTML</span>
+                    </button>
+
+                    <!-- Tombol Ganti Tema Gelap/Terang -->
+                    <button id="btnToggleTheme" type="button" title="Ganti Mode Gelap / Terang" class="p-2 rounded-xl text-slate-600 hover:text-amber-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-amber-400 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- KONTEN UTAMA                                              -->
+    <!-- ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Alur Kerja Cepat (Quick Workflow Bar) -->
+        <section class="mb-6 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-cyan-500/10 border border-indigo-200/70 dark:border-indigo-500/20">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-cyan-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                    </svg>
+                    <span>Alur Kerja Cepat:</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
+                    <button type="button" data-workflow-cat="Skrip & Hub AI" class="workflow-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold bg-white/80 dark:bg-slate-900/80 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer shadow-sm">
+                        <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                        <span class="truncate">Tulis Naskah</span>
+                    </button>
+                    <button type="button" data-workflow-cat="Video Sinematik" class="workflow-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold bg-white/80 dark:bg-slate-900/80 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer shadow-sm">
+                        <span class="w-5 h-5 rounded-full bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                        <span class="truncate">Buat Visual/Video</span>
+                    </button>
+                    <button type="button" data-workflow-cat="Suara & Musik AI" class="workflow-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold bg-white/80 dark:bg-slate-900/80 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer shadow-sm">
+                        <span class="w-5 h-5 rounded-full bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                        <span class="truncate">Suara &amp; BGM</span>
+                    </button>
+                    <button type="button" data-workflow-cat="Editing & Shorts" class="workflow-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold bg-white/80 dark:bg-slate-900/80 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-all cursor-pointer shadow-sm">
+                        <span class="w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
+                        <span class="truncate">Edit &amp; Subtitle</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Pencarian & Tab Filter Kategori -->
+        <section class="mb-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Input Pencarian Real-time -->
+                <div class="relative flex-1 max-w-2xl">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <input id="searchInput" type="text" placeholder="Cari nama AI, deskripsi, atau tag (misal: Suara ID, Subtitle, Anime, Lip-Sync)..." class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm">
+                    <button id="btnClearSearch" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Ringkasan Filter Aktif -->
+                <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <span id="showingCountLabel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        Menampilkan 52 alat
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span id="favCountLabel">0 Favorit</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Bar Filter Kategori -->
+            <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Dirender dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- Grid Kartu AI -->
+        <section id="aiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Dirender dinamis oleh JavaScript -->
+        </section>
+
+        <!-- State Kosong -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-slate-900/40">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-1">Alat AI tidak ditemukan</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mb-4">Coba kata kunci lain, pilih tab "Semua", atau tambahkan alat AI kustom Anda sendiri.</p>
+            <button id="btnResetFilters" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-all cursor-pointer">
+                Tampilkan Semua AI
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>Dashboard Peluncur AI Video &amp; Konten (50+ Tools) &bull; Favorit, AI kustom, dan catatan naskah tersimpan otomatis di browser Anda.</p>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- DRAWER PANEL NASKAH VIDEO 60 DETIK                        -->
+    <!-- ========================================================= -->
+    <div id="scriptDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="scriptDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Drawer -->
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Naskah Video 60 Detik</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan otomatis di LocalStorage</p>
+                </div>
+            </div>
+            <button id="btnCloseScript" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Isi Drawer (Editor Naskah) -->
+        <div class="flex-1 p-5 flex flex-col gap-3 overflow-y-auto">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span id="scriptWordCount" class="font-medium text-indigo-600 dark:text-cyan-400">0 kata (~0 detik @130 kpm)</span>
+                <button id="btnResetScript" type="button" class="text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline font-medium cursor-pointer">Kembalikan Naskah Awal</button>
+            </div>
+            <textarea id="scriptTextarea" class="flex-1 w-full min-h-[380px] p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none font-sans" placeholder="Tulis naskah atau prompt video Anda di sini..."></textarea>
+        </div>
+
+        <!-- Footer Drawer -->
+        <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Siap ditempel ke ElevenLabs, HeyGen, atau Fliki</span>
+            <button id="btnCopyScript" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all cursor-pointer shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin Naskah</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- MODAL + TAMBAH AI KUSTOM                                  -->
+    <!-- ========================================================= -->
+    <div id="addModalBackdrop" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Tambah Alat AI Kustom</h2>
+                <button id="btnCloseAddModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="addAiForm" class="p-5 space-y-3.5">
+                <div>
+                    <label for="aiName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama AI <span class="text-rose-500">*</span></label>
+                    <input id="aiName" type="text" required placeholder="Contoh: Perplexity AI" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="aiUrl" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">URL Website <span class="text-rose-500">*</span></label>
+                    <input id="aiUrl" type="url" required placeholder="https://www.perplexity.ai" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="aiCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori</label>
+                    <select id="aiCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500">
+                        <option value="Video Sinematik">Video Sinematik</option>
+                        <option value="Avatar & Lip-Sync">Avatar &amp; Lip-Sync</option>
+                        <option value="Animasi & Visual">Animasi &amp; Visual</option>
+                        <option value="Editing & Shorts">Editing &amp; Shorts</option>
+                        <option value="Suara & Musik AI">Suara &amp; Musik AI</option>
+                        <option value="Skrip & Hub AI">Skrip &amp; Hub AI</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="aiTags" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tag Singkat (pisahkan dengan koma)</label>
+                    <input id="aiTags" type="text" placeholder="Contoh: Riset, Gratis, Cepat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="aiDesc" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Kegunaan <span class="text-rose-500">*</span></label>
+                    <textarea id="aiDesc" rows="2" required placeholder="Jelaskan keunggulan utama alat AI ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button id="btnCancelAdd" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all cursor-pointer">Simpan AI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL KONFIRMASI HAPUS AI KUSTOM                          -->
+    <!-- ========================================================= -->
+    <div id="deleteModalBackdrop" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Hapus AI Kustom?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Alat AI <strong id="deleteTargetName" class="text-slate-900 dark:text-white"></strong> akan dihapus dari daftar peluncur Anda.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="btnCancelDelete" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Batal</button>
+                <button id="btnConfirmDelete" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APLIKASI                                       -->
+    <!-- ========================================================= -->
+    <script>
+        // Marker khusus agar fitur "Unduh HTML" menyertakan daftar AI kustom pengguna ke dalam file unduhan
+        /*EMBEDDED_CUSTOM_START*/
+        const EMBEDDED_CUSTOM_TOOLS = [];
+        /*EMBEDDED_CUSTOM_END*/
+
+        // =============================================================
+        // 1. DAFTAR LENGKAP 52 ALAT AI
+        // =============================================================
+        const DEFAULT_AI_TOOLS = [
+            // --- KATEGORI: VIDEO SINEMATIK (14) ---
+            {
+                id: 'runway',
+                name: 'Runway',
+                category: 'Video Sinematik',
+                url: 'https://runwayml.com',
+                isNew: false,
+                tags: ['Teks ke Video', 'Gen-3/Gen-4', 'Freemium'],
+                description: 'Kontrol kreatif tingkat lanjut (Gen-3/Gen-4), motion brush, dan pengeditan video sinematik profesional.'
+            },
+            {
+                id: 'luma-dream-machine',
+                name: 'Luma Dream Machine',
+                category: 'Video Sinematik',
+                url: 'https://lumalabs.ai/dream-machine',
+                isNew: false,
+                tags: ['Teks ke Video', 'Kamera 3D', 'Freemium'],
+                description: 'Video realistis berkecepatan tinggi dengan pergerakan kamera 3D halus dan fisika natural.'
+            },
+            {
+                id: 'kling-ai',
+                name: 'Kling AI',
+                category: 'Video Sinematik',
+                url: 'https://klingai.com',
+                isNew: false,
+                tags: ['Sinematik', 'Klip Panjang', 'Freemium'],
+                description: 'Hasil sinematik tajam dengan simulasi gerakan manusia kompleks dan durasi klip panjang.'
+            },
+            {
+                id: 'google-veo',
+                name: 'Google Veo',
+                category: 'Video Sinematik',
+                url: 'https://deepmind.google/technologies/veo/',
+                isNew: false,
+                tags: ['Teks ke Video', 'Google AI', 'HD'],
+                description: 'Model video Google berkualitas tinggi dengan pemahaman instruksi sinematografi mendalam.'
+            },
+            {
+                id: 'openai-sora',
+                name: 'OpenAI Sora',
+                category: 'Video Sinematik',
+                url: 'https://sora.com',
+                isNew: false,
+                tags: ['Realistis', 'Fisika Akurat', 'Berbayar'],
+                description: 'Realisme tingkat tinggi dengan konsistensi adegan, kedalaman ruang, dan fisika dunia nyata.'
+            },
+            {
+                id: 'vidu',
+                name: 'Vidu',
+                category: 'Video Sinematik',
+                url: 'https://www.vidu.studio',
+                isNew: false,
+                tags: ['Konsistensi Karakter', 'Cepat', 'Freemium'],
+                description: 'Generator video cepat dengan konsistensi karakter kuat dari teks maupun referensi gambar.'
+            },
+            {
+                id: 'hailuo-ai',
+                name: 'Hailuo AI / MiniMax',
+                category: 'Video Sinematik',
+                url: 'https://hailuoai.video',
+                isNew: true,
+                tags: ['Ekspresi Natural', 'Kamera Dinamis', 'Freemium'],
+                description: 'Sangat unggul dalam ekspresi wajah manusia yang natural dan pergerakan kamera dinamis.'
+            },
+            {
+                id: 'pixverse',
+                name: 'PixVerse',
+                category: 'Video Sinematik',
+                url: 'https://app.pixverse.ai',
+                isNew: true,
+                tags: ['Efek Viral', 'Cepat', 'Freemium'],
+                description: 'Pembuat video cepat dengan beragam efek kreatif viral, transisi unik, dan kualitas tajam.'
+            },
+            {
+                id: 'genmo-mochi',
+                name: 'Genmo Mochi',
+                category: 'Video Sinematik',
+                url: 'https://www.genmo.ai',
+                isNew: true,
+                tags: ['Open-Source', 'Gerakan Halus', 'Gratis/Freemium'],
+                description: 'Model video open-source dengan gerakan sangat mulus dan kesesuaian prompt yang akurat.'
+            },
+            {
+                id: 'haiper-ai',
+                name: 'Haiper AI',
+                category: 'Video Sinematik',
+                url: 'https://haiper.ai',
+                isNew: true,
+                tags: ['Repainting', 'Praktis', 'Freemium'],
+                description: 'Alat pembuatan dan pewarnaan ulang (repainting) video AI yang praktis untuk kreator konten.'
+            },
+            {
+                id: 'wan-video',
+                name: 'Wan Video',
+                category: 'Video Sinematik',
+                url: 'https://wan.video',
+                isNew: true,
+                tags: ['Alibaba AI', 'Render Teks', 'Freemium'],
+                description: 'Model video canggih dari Alibaba yang kuat dalam gerakan dinamis dan merender teks dalam video.'
+            },
+            {
+                id: 'hunyuan-video',
+                name: 'Hunyuan Video',
+                category: 'Video Sinematik',
+                url: 'https://video.hunyuan.tencent.com',
+                isNew: true,
+                tags: ['Tencent AI', 'Pencahayaan Realistis', 'Open-Source'],
+                description: 'Model video sinematik dari Tencent dengan pencahayaan realistis dan detail tajam.'
+            },
+            {
+                id: 'adobe-firefly-video',
+                name: 'Adobe Firefly Video',
+                category: 'Video Sinematik',
+                url: 'https://firefly.adobe.com',
+                isNew: true,
+                tags: ['Aman Komersial', 'Adobe Suite', 'Freemium'],
+                description: 'Generator video aman secara komersial yang terintegrasi mulus dengan alur kerja Adobe.'
+            },
+            {
+                id: 'krea-ai',
+                name: 'Krea AI',
+                category: 'Video Sinematik',
+                url: 'https://www.krea.ai',
+                isNew: true,
+                tags: ['Real-time', 'Upscaler Video', 'Freemium'],
+                description: 'Pembuatan visual real-time, video generator, serta upscaler untuk mempertajam kualitas video.'
+            },
+
+            // --- KATEGORI: AVATAR & LIP-SYNC (9) ---
+            {
+                id: 'heygen',
+                name: 'HeyGen',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.heygen.com',
+                isNew: false,
+                tags: ['Avatar Realistis', 'Terjemahan Video', 'Freemium'],
+                description: 'Avatar berbicara super realistis, kloning diri, dan terjemahan video otomatis dengan sinkronisasi bibir.'
+            },
+            {
+                id: 'd-id',
+                name: 'D-ID',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.d-id.com',
+                isNew: false,
+                tags: ['Foto ke Video', 'Presenter AI', 'Freemium'],
+                description: 'Menghidupkan foto potret statis menjadi presenter berbicara hanya dari teks atau rekaman audio.'
+            },
+            {
+                id: 'synthesia',
+                name: 'Synthesia',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.synthesia.io',
+                isNew: false,
+                tags: ['Presentasi', 'Edukasi', 'Berbayar'],
+                description: 'Standar industri untuk video presentasi, materi pelatihan, dan edukasi dengan presenter AI.'
+            },
+            {
+                id: 'hedra',
+                name: 'Hedra',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.hedra.com',
+                isNew: false,
+                tags: ['Karakter Ekspresif', 'Audio ke Video', 'Freemium'],
+                description: 'Menciptakan karakter ekspresif yang bisa berbicara, bernyanyi, dan berakting mengikuti audio.'
+            },
+            {
+                id: 'colossyan',
+                name: 'Colossyan',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.colossyan.com',
+                isNew: true,
+                tags: ['Edukasi', 'Dialog 2 Avatar', 'Freemium'],
+                description: 'Khusus video pembelajaran dan edukasi, mendukung skenario percakapan antar dua avatar AI.'
+            },
+            {
+                id: 'elai-io',
+                name: 'Elai.io',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://elai.io',
+                isNew: true,
+                tags: ['PPT ke Video', 'Pembelajaran', 'Freemium'],
+                description: 'Mengubah teks atau slide PowerPoint langsung menjadi video pembelajaran lengkap dengan presenter AI.'
+            },
+            {
+                id: 'akool',
+                name: 'Akool',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://akool.com',
+                isNew: true,
+                tags: ['Lip-Sync', 'Face-Swap', 'Freemium'],
+                description: 'Suite avatar realistis, lip-sync, penerjemah video, dan face-swap untuk kebutuhan produksi kreatif.'
+            },
+            {
+                id: 'arcads',
+                name: 'Arcads',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://www.arcads.ai',
+                isNew: true,
+                tags: ['Aktor UGC', 'Media Sosial', 'Berbayar'],
+                description: 'Membuat video aktor bergaya UGC (User Generated Content) yang natural untuk media sosial dan iklan.'
+            },
+            {
+                id: 'sync-so',
+                name: 'Sync.so',
+                category: 'Avatar & Lip-Sync',
+                url: 'https://sync.so',
+                isNew: true,
+                tags: ['Lip-Sync Presisi', 'Sulih Suara', 'Freemium'],
+                description: 'Teknologi lip-sync AI presisi tinggi untuk menyelaraskan gerak bibir video asli dengan sulih suara baru.'
+            },
+
+            // --- KATEGORI: ANIMASI & VISUAL (9) ---
+            {
+                id: 'pika',
+                name: 'Pika',
+                category: 'Animasi & Visual',
+                url: 'https://pika.art',
+                isNew: false,
+                tags: ['Pikaffects', 'Animasi', 'Freemium'],
+                description: 'Animasi kreatif, efek spesial (Pikaffects), dan manipulasi bagian tertentu dalam video secara instan.'
+            },
+            {
+                id: 'leonardo-ai',
+                name: 'Leonardo AI',
+                category: 'Animasi & Visual',
+                url: 'https://leonardo.ai',
+                isNew: false,
+                tags: ['Gambar ke Video', 'Ilustrasi', 'Freemium'],
+                description: 'Pembuat gambar artistik detail tinggi yang dilengkapi fitur Motion untuk menganimasikan gambar jadi video.'
+            },
+            {
+                id: 'midjourney',
+                name: 'Midjourney',
+                category: 'Animasi & Visual',
+                url: 'https://www.midjourney.com',
+                isNew: true,
+                tags: ['Estetika Tinggi', 'Aset Visual', 'Berbayar'],
+                description: 'Generator gambar estetis kelas atas sebagai bahan visual utama sebelum dianimasikan.'
+            },
+            {
+                id: 'ideogram',
+                name: 'Ideogram',
+                category: 'Animasi & Visual',
+                url: 'https://ideogram.ai',
+                isNew: true,
+                tags: ['Tipografi Akurat', 'Thumbnail', 'Freemium'],
+                description: 'Pembuat gambar terbaik untuk merender teks dan tipografi akurat (sangat cocok untuk thumbnail & poster).'
+            },
+            {
+                id: 'viggle-ai',
+                name: 'Viggle AI',
+                category: 'Animasi & Visual',
+                url: 'https://viggle.ai',
+                isNew: true,
+                tags: ['Motion Transfer', 'Karakter', 'Freemium'],
+                description: 'Menggerakkan karakter statis agar meniru gerakan tubuh dari video referensi (motion transfer).'
+            },
+            {
+                id: 'kaiber-ai',
+                name: 'Kaiber AI',
+                category: 'Animasi & Visual',
+                url: 'https://kaiber.ai',
+                isNew: true,
+                tags: ['Audio-Reaktif', 'Video Musik', 'Berbayar'],
+                description: 'Spesialis animasi artistik, video musik audio-reaktif, dan transformasi gaya video.'
+            },
+            {
+                id: 'domoai',
+                name: 'DomoAI',
+                category: 'Animasi & Visual',
+                url: 'https://domoai.app',
+                isNew: true,
+                tags: ['Video ke Anime', 'Kartun 3D', 'Freemium'],
+                description: 'Mengubah rekaman video nyata menjadi animasi gaya anime, kartun 3D, atau ilustrasi estetik.'
+            },
+            {
+                id: 'bfl-flux',
+                name: 'Black Forest Labs / Flux',
+                category: 'Animasi & Visual',
+                url: 'https://bfl.ai',
+                isNew: true,
+                tags: ['Fotorealistis', 'Aset Latar', 'Open/API'],
+                description: 'Model pembuat gambar fotorealistis modern untuk aset visual dan latar belakang video.'
+            },
+            {
+                id: 'freepik-ai',
+                name: 'Freepik AI Suite',
+                category: 'Animasi & Visual',
+                url: 'https://www.freepik.com/ai/video-generator',
+                isNew: true,
+                tags: ['All-in-One Visual', 'Multi-Model', 'Freemium'],
+                description: 'Studio visual terpadu yang menyediakan generator gambar dan akses berbagai model video AI.'
+            },
+
+            // --- KATEGORI: EDITING & SHORTS (12) ---
+            {
+                id: 'canva',
+                name: 'Canva',
+                category: 'Editing & Shorts',
+                url: 'https://www.canva.com',
+                isNew: false,
+                tags: ['Template Edukasi', 'Desain Cepat', 'Gratis/Freemium'],
+                description: 'Desain serba bisa untuk menyusun video media sosial, animasi teks, dan template edukasi dengan cepat.'
+            },
+            {
+                id: 'capcut',
+                name: 'CapCut',
+                category: 'Editing & Shorts',
+                url: 'https://www.capcut.com',
+                isNew: false,
+                tags: ['Reels/TikTok', 'Auto-Caption', 'Gratis/Freemium'],
+                description: 'Editor video favorit untuk Reels/TikTok/Shorts dengan auto-caption, efek AI, dan transisi instan.'
+            },
+            {
+                id: 'invideo-ai',
+                name: 'InVideo AI',
+                category: 'Editing & Shorts',
+                url: 'https://invideo.io',
+                isNew: false,
+                tags: ['Naskah ke Video', 'Stok Klip', 'Freemium'],
+                description: 'Mengubah ide atau naskah teks langsung menjadi video utuh lengkap dengan narasi, stok klip, dan musik.'
+            },
+            {
+                id: 'creatify',
+                name: 'Creatify',
+                category: 'Editing & Shorts',
+                url: 'https://creatify.ai',
+                isNew: false,
+                tags: ['Video Promosi', 'URL ke Video', 'Freemium'],
+                description: 'Membuat video pendek promosi dan konten media sosial secara cepat langsung dari teks atau tautan.'
+            },
+            {
+                id: 'fliki',
+                name: 'Fliki',
+                category: 'Editing & Shorts',
+                url: 'https://fliki.ai',
+                isNew: true,
+                tags: ['Suara ID', 'Naskah ke Video', 'Freemium'],
+                description: 'Mengubah naskah langsung menjadi video dengan suara AI Bahasa Indonesia yang sangat natural.'
+            },
+            {
+                id: 'opusclip',
+                name: 'OpusClip',
+                category: 'Editing & Shorts',
+                url: 'https://www.opus.pro',
+                isNew: true,
+                tags: ['Klip Viral', 'Shorts/Reels', 'Freemium'],
+                description: 'Memotong video panjang otomatis menjadi klip pendek viral (Shorts/Reels) lengkap dengan subtitle.'
+            },
+            {
+                id: 'descript',
+                name: 'Descript',
+                category: 'Editing & Shorts',
+                url: 'https://www.descript.com',
+                isNew: true,
+                tags: ['Edit via Teks', 'Eye Contact', 'Freemium'],
+                description: 'Edit video semudah mengedit teks Word, dilengkapi fitur koreksi kontak mata (Eye Contact) & hapus jeda.'
+            },
+            {
+                id: 'veed-io',
+                name: 'Veed.io',
+                category: 'Editing & Shorts',
+                url: 'https://www.veed.io',
+                isNew: true,
+                tags: ['Browser Editor', 'Subtitle Otomatis', 'Freemium'],
+                description: 'Editor video berbasis browser lengkap dengan subtitle otomatis, avatar AI, dan pembersih suara.'
+            },
+            {
+                id: 'pictory',
+                name: 'Pictory',
+                category: 'Editing & Shorts',
+                url: 'https://pictory.ai',
+                isNew: true,
+                tags: ['Artikel ke Video', 'B-Roll Otomatis', 'Berbayar'],
+                description: 'Mengubah artikel atau skrip edukasi menjadi video ringkas lengkap dengan B-roll otomatis.'
+            },
+            {
+                id: 'captions',
+                name: 'Captions',
+                category: 'Editing & Shorts',
+                url: 'https://www.captions.ai',
+                isNew: true,
+                tags: ['Subtitle Dinamis', 'Eye Contact', 'Freemium'],
+                description: 'Aplikasi kreator untuk subtitle dinamis kekinian, koreksi tatapan mata, dan efek video otomatis.'
+            },
+            {
+                id: 'submagic',
+                name: 'Submagic',
+                category: 'Editing & Shorts',
+                url: 'https://www.submagic.co',
+                isNew: true,
+                tags: ['Subtitle Viral', 'Emoji & SFX', 'Berbayar'],
+                description: 'Spesialis subtitle viral bergaya kreator modern lengkap dengan emoji, efek suara, dan B-roll.'
+            },
+            {
+                id: 'filmora-ai',
+                name: 'Filmora AI',
+                category: 'Editing & Shorts',
+                url: 'https://filmora.wondershare.com',
+                isNew: true,
+                tags: ['Desktop/Mobile', 'Smart Cut', 'Freemium'],
+                description: 'Editor video desktop/mobile lengkap dengan pemotong cerdas AI, text-to-video, dan musik AI.'
+            },
+
+            // --- KATEGORI: SUARA & MUSIK AI (5) ---
+            {
+                id: 'elevenlabs',
+                name: 'ElevenLabs',
+                category: 'Suara & Musik AI',
+                url: 'https://elevenlabs.io',
+                isNew: true,
+                tags: ['Suara ID', 'Voice-Over', 'Freemium'],
+                description: 'Generator suara (voice-over) & efek suara AI paling realistis, sangat natural untuk narasi Bahasa Indonesia.'
+            },
+            {
+                id: 'suno-ai',
+                name: 'Suno AI',
+                category: 'Suara & Musik AI',
+                url: 'https://suno.com',
+                isNew: true,
+                tags: ['Musik BGM', 'Bebas Hak Cipta', 'Freemium'],
+                description: 'Membuat musik latar (BGM) atau lagu orisinal bebas hak cipta hanya dari prompt teks.'
+            },
+            {
+                id: 'udio',
+                name: 'Udio',
+                category: 'Suara & Musik AI',
+                url: 'https://www.udio.com',
+                isNew: true,
+                tags: ['Kualitas Studio', 'Musik AI', 'Freemium'],
+                description: 'Pembuat musik AI dengan kualitas audio studio dan variasi genre yang sangat kaya.'
+            },
+            {
+                id: 'murf-ai',
+                name: 'Murf AI',
+                category: 'Suara & Musik AI',
+                url: 'https://murf.ai',
+                isNew: true,
+                tags: ['Sulih Suara', 'Edukasi', 'Freemium'],
+                description: 'Studio sulih suara AI profesional yang rapi dan jelas untuk video pembelajaran dan presentasi.'
+            },
+            {
+                id: 'adobe-podcast',
+                name: 'Adobe Podcast Enhance',
+                category: 'Suara & Musik AI',
+                url: 'https://podcast.adobe.com',
+                isNew: true,
+                tags: ['Penjernih Suara', 'Audio Studio', 'Gratis/Freemium'],
+                description: 'Menjernihkan rekaman suara HP yang bising menjadi sebening rekaman mikrofon studio profesional.'
+            },
+
+            // --- KATEGORI: SKRIP & HUB AI (3) ---
+            {
+                id: 'google-gemini',
+                name: 'Google Gemini',
+                category: 'Skrip & Hub AI',
+                url: 'https://gemini.google.com',
+                isNew: false,
+                tags: ['Tulis Naskah', 'Prompt Visual', 'Gratis/Freemium'],
+                description: 'Asisten riset, brainstorming ide konten, penyusunan skrip 60 detik, dan prompt visual.'
+            },
+            {
+                id: 'pollo-ai',
+                name: 'Pollo AI',
+                category: 'Skrip & Hub AI',
+                url: 'https://pollo.ai',
+                isNew: true,
+                tags: ['Agregator Video', 'Multi-Model', 'Freemium'],
+                description: 'Platform agregator video AI all-in-one untuk mencoba banyak model video populer di satu tempat.'
+            },
+            {
+                id: 'genora',
+                name: 'Genora',
+                category: 'Skrip & Hub AI',
+                url: 'https://genora.ai',
+                isNew: false,
+                tags: ['Hub AI', 'All-in-One', 'Freemium'],
+                description: 'Platform agregator berbagai alat AI generatif dalam satu akses terpadu.'
+            }
+        ];
+
+        const CATEGORIES = [
+            'Semua',
+            'Favorit',
+            'Video Sinematik',
+            'Avatar & Lip-Sync',
+            'Animasi & Visual',
+            'Editing & Shorts',
+            'Suara & Musik AI',
+            'Skrip & Hub AI'
+        ];
+
+        const DEFAULT_SCRIPT = `JUDUL: Trik 5 Menit Anti Malas (Durasi 60 Detik)
+
+[HOOK: 0-10 Detik]
+"Pernah nggak sih duduk di meja belajar, buku sudah terbuka, tapi pikiran malah ke mana-mana?"
+
+[HAMBATAN MENTAL: 10-30 Detik]
+"Tenang, kamu nggak sendirian. Otak kita sering menolak hal berat karena mengira bebannya bakal panjang. Padahal, bagian tersulitnya cuma memulai."
+
+[SOLUSI PRAKTIS: 30-50 Detik]
+"Di sinilah trik 5 menit bekerja. Pasang timer, buka bukunya, dan paksa fokus cuma 5 menit. Setelah itu, kamu bebas berhenti atau lanjut. Biasanya, begitu udah mulai, hambatan mentalnya hilang."
+
+[PENUTUP: 50-60 Detik]
+"Jangan tunggu motivasi datang. Mulai yang kecil, konsisten itu kunci!"`;
+
+        // Gaya warna badge untuk tiap kategori
+        const CATEGORY_COLORS = {
+            'Video Sinematik': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border-indigo-200 dark:border-indigo-500/30',
+            'Avatar & Lip-Sync': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
+            'Animasi & Visual': 'bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 border-fuchsia-200 dark:border-fuchsia-500/30',
+            'Editing & Shorts': 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+            'Suara & Musik AI': 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300 border-cyan-200 dark:border-cyan-500/30',
+            'Skrip & Hub AI': 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 border-violet-200 dark:border-violet-500/30'
+        };
+
+        const STORAGE_KEYS = {
+            FAVORITES: 'ai_launcher_50plus_favorites_v2',
+            CUSTOM_TOOLS: 'ai_launcher_50plus_custom_v2',
+            SCRIPT: 'ai_launcher_50plus_script_v2',
+            THEME: 'ai_launcher_50plus_theme_v2'
+        };
+
+        // =============================================================
+        // 2. STATE APLIKASI
+        // =============================================================
+        let favorites = [];
+        let customTools = [];
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+        let pendingDeleteId = null;
+        let toastTimer = null;
+
+        // =============================================================
+        // 3. MUAT & SIMPAN DATA LOCALSTORAGE
+        // =============================================================
+        function loadState() {
+            try {
+                const savedFavs = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+                favorites = savedFavs ? JSON.parse(savedFavs) : [];
+
+                const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_TOOLS);
+                if (savedCustom) {
+                    customTools = JSON.parse(savedCustom);
+                } else if (Array.isArray(EMBEDDED_CUSTOM_TOOLS) && EMBEDDED_CUSTOM_TOOLS.length > 0) {
+                    customTools = [...EMBEDDED_CUSTOM_TOOLS];
+                } else {
+                    customTools = [];
+                }
+
+                const savedScript = localStorage.getItem(STORAGE_KEYS.SCRIPT);
+                document.getElementById('scriptTextarea').value = savedScript !== null ? savedScript : DEFAULT_SCRIPT;
+                updateScriptStats();
+
+                const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
+            } catch (e) {
+                console.error('Gagal menyimpan favorit:', e);
+            }
+        }
+
+        function saveCustomTools() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CUSTOM_TOOLS, JSON.stringify(customTools));
+            } catch (e) {
+                console.error('Gagal menyimpan AI kustom:', e);
+            }
+        }
+
+        function getAllTools() {
+            return [...customTools, ...DEFAULT_AI_TOOLS];
+        }
+
+        // =============================================================
+        // 4. RENDER TAB KATEGORI & GRID KARTU AI
+        // =============================================================
+        function renderCategories() {
+            const container = document.getElementById('categoryFilterBar');
+            const allTools = getAllTools();
+
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
+                let count = 0;
+                if (cat === 'Semua') count = allTools.length;
+                else if (cat === 'Favorit') count = favorites.length;
+                else count = allTools.filter(t => t.category === cat).length;
+
+                const baseClass = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer border';
+                const activeClass = isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/25'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/50';
+
+                const badgeClass = isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+
+                return `
+                    <button type="button" data-category="${escapeHtml(cat)}" class="category-btn ${baseClass} ${activeClass}">
+                        ${cat === 'Favorit' ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>' : ''}
+                        <span>${escapeHtml(cat)}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${badgeClass}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            container.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-category');
+                    renderCategories();
+                    renderGrid();
+                });
+            });
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('aiGrid');
+            const emptyState = document.getElementById('emptyState');
+            const allTools = getAllTools();
+
+            // Update penghitung total & favorit
+            document.getElementById('headerTotalBadge').textContent = `${allTools.length} Alat AI`;
+            document.getElementById('favCountLabel').textContent = `${favorites.length} Favorit`;
+
+            // Filter kategori & pencarian (nama, deskripsi, kategori, tag)
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = allTools.filter(tool => {
+                const matchCategory =
+                    activeCategory === 'Semua' ||
+                    (activeCategory === 'Favorit' && favorites.includes(tool.id)) ||
+                    tool.category === activeCategory;
+
+                const tagsText = Array.isArray(tool.tags) ? tool.tags.join(' ').toLowerCase() : '';
+                const matchSearch =
+                    !q ||
+                    tool.name.toLowerCase().includes(q) ||
+                    tool.description.toLowerCase().includes(q) ||
+                    tool.category.toLowerCase().includes(q) ||
+                    tagsText.includes(q);
+
+                return matchCategory && matchSearch;
+            });
+
+            document.getElementById('showingCountLabel').textContent = `Menampilkan ${filtered.length} alat`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = filtered.map(tool => {
+                const isFav = favorites.includes(tool.id);
+                const badgeStyle = CATEGORY_COLORS[tool.category] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                const tagsHtml = Array.isArray(tool.tags) && tool.tags.length > 0
+                    ? `<div class="flex flex-wrap gap-1.5 mb-4">
+                        ${tool.tags.map(tag => `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">${escapeHtml(tag)}</span>`).join('')}
+                       </div>`
+                    : '';
+
+                return `
+                    <article class="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/90 hover:border-indigo-400 dark:hover:border-indigo-500/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 hover:-translate-y-0.5">
+                        <div>
+                            <!-- Baris Atas: Badge Kategori, Badge BARU & Tombol Favorit/Hapus -->
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-semibold border ${badgeStyle}">
+                                        ${escapeHtml(tool.category)}
+                                    </span>
+                                    ${tool.isNew ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide bg-gradient-to-r from-cyan-500 to-indigo-500 text-white shadow-sm">BARU</span>' : ''}
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${tool.isCustom ? `
+                                        <button type="button" data-delete-id="${tool.id}" title="Hapus AI Kustom" class="btn-delete-custom p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    ` : ''}
+                                    <button type="button" data-fav-id="${tool.id}" title="${isFav ? 'Hapus dari Favorit' : 'Tandai Favorit'}" class="btn-toggle-fav p-1.5 rounded-lg transition-colors cursor-pointer ${isFav ? 'text-amber-400 bg-amber-50 dark:bg-amber-400/10' : 'text-slate-400 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ${isFav ? 'fill-amber-400' : 'fill-none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Nama AI -->
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5 group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                                ${escapeHtml(tool.name)}
+                                ${tool.isCustom ? '<span class="ml-1 text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 align-middle">Kustom</span>' : ''}
+                            </h3>
+
+                            <!-- Deskripsi -->
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3.5">
+                                ${escapeHtml(tool.description)}
+                            </p>
+
+                            <!-- Tag Kegunaan -->
+                            ${tagsHtml}
+                        </div>
+
+                        <!-- Tombol Buka AI -->
+                        <a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white dark:bg-slate-800/90 dark:hover:bg-indigo-600 dark:text-slate-100 transition-all duration-200">
+                            <span>Buka AI</span>
+                            <span aria-hidden="true" class="text-base leading-none">&#8599;</span>
+                        </a>
+                    </article>
+                `;
+            }).join('');
+
+            // Event listener Favorit
+            grid.querySelectorAll('.btn-toggle-fav').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    toggleFavorite(btn.getAttribute('data-fav-id'));
+                });
+            });
+
+            // Event listener Hapus AI Kustom
+            grid.querySelectorAll('.btn-delete-custom').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openDeleteModal(btn.getAttribute('data-delete-id'));
+                });
+            });
+        }
+
+        // =============================================================
+        // 5. FUNGSI INTERAKTIF & UTILITAS
+        // =============================================================
+        function toggleFavorite(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('Dihapus dari Favorit');
+            } else {
+                favorites.push(id);
+                showToast('Ditambahkan ke Favorit ★');
+            }
+            saveFavorites();
+            renderCategories();
+            renderGrid();
+        }
+
+        function openDeleteModal(id) {
+            const target = customTools.find(t => t.id === id);
+            if (!target) return;
+            pendingDeleteId = id;
+            document.getElementById('deleteTargetName').textContent = target.name;
+            const modal = document.getElementById('deleteModalBackdrop');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deleteModalBackdrop');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Estimasi durasi baca: 130 kata per menit
+        function updateScriptStats() {
+            const text = document.getElementById('scriptTextarea').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const seconds = Math.round((words / 130) * 60);
+            document.getElementById('scriptWordCount').textContent = `${words} kata (~${seconds} detik @130 kpm)`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2400);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function copyToClipboard(text) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.focus();
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Naskah berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin naskah.');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // =============================================================
+        // 6. EVENT LISTENERS DOM
+        // =============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderCategories();
+            renderGrid();
+
+            // Quick Workflow Bar
+            document.querySelectorAll('.workflow-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-workflow-cat');
+                    renderCategories();
+                    renderGrid();
+                    showToast(`Filter tahap: ${activeCategory}`);
+                });
+            });
+
+            // Pencarian real-time
+            const searchInput = document.getElementById('searchInput');
+            const btnClearSearch = document.getElementById('btnClearSearch');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                btnClearSearch.classList.toggle('hidden', !searchQuery);
+                renderGrid();
+            });
+            btnClearSearch.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                btnClearSearch.classList.add('hidden');
+                renderGrid();
+                searchInput.focus();
+            });
+
+            // Reset filter dari empty state
+            document.getElementById('btnResetFilters').addEventListener('click', () => {
+                activeCategory = 'Semua';
+                searchQuery = '';
+                searchInput.value = '';
+                btnClearSearch.classList.add('hidden');
+                renderCategories();
+                renderGrid();
+            });
+
+            // Toggle Mode Gelap / Terang
+            document.getElementById('btnToggleTheme').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+                showToast(isDark ? 'Mode Gelap aktif' : 'Mode Terang aktif');
+            });
+
+            // Drawer Naskah 60 Detik
+            const drawer = document.getElementById('scriptDrawer');
+            const drawerBackdrop = document.getElementById('scriptDrawerBackdrop');
+            const openDrawer = () => {
+                drawerBackdrop.classList.remove('hidden');
+                setTimeout(() => drawerBackdrop.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            };
+            const closeDrawer = () => {
+                drawer.classList.add('translate-x-full');
+                drawerBackdrop.classList.add('opacity-0');
+                setTimeout(() => drawerBackdrop.classList.add('hidden'), 300);
+            };
+            document.getElementById('btnOpenScript').addEventListener('click', openDrawer);
+            document.getElementById('btnCloseScript').addEventListener('click', closeDrawer);
+            drawerBackdrop.addEventListener('click', closeDrawer);
+
+            // Auto-save Naskah
+            const scriptTextarea = document.getElementById('scriptTextarea');
+            scriptTextarea.addEventListener('input', () => {
+                localStorage.setItem(STORAGE_KEYS.SCRIPT, scriptTextarea.value);
+                updateScriptStats();
+            });
+
+            // Salin Naskah
+            document.getElementById('btnCopyScript').addEventListener('click', () => {
+                copyToClipboard(scriptTextarea.value);
+            });
+
+            // Kembalikan Naskah Awal
+            document.getElementById('btnResetScript').addEventListener('click', () => {
+                scriptTextarea.value = DEFAULT_SCRIPT;
+                localStorage.setItem(STORAGE_KEYS.SCRIPT, DEFAULT_SCRIPT);
+                updateScriptStats();
+                showToast('Naskah dikembalikan ke versi awal');
+            });
+
+            // Modal Tambah AI Kustom
+            const addModal = document.getElementById('addModalBackdrop');
+            const addForm = document.getElementById('addAiForm');
+            const openAddModal = () => {
+                addModal.classList.remove('hidden');
+                addModal.classList.add('flex');
+                document.getElementById('aiName').focus();
+            };
+            const closeAddModal = () => {
+                addModal.classList.add('hidden');
+                addModal.classList.remove('flex');
+                addForm.reset();
+            };
+            document.getElementById('btnOpenAddModal').addEventListener('click', openAddModal);
+            document.getElementById('btnCloseAddModal').addEventListener('click', closeAddModal);
+            document.getElementById('btnCancelAdd').addEventListener('click', closeAddModal);
+            addModal.addEventListener('click', (e) => {
+                if (e.target === addModal) closeAddModal();
+            });
+
+            // Submit Form Tambah AI Kustom
+            addForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('aiName').value.trim();
+                let url = document.getElementById('aiUrl').value.trim();
+                const category = document.getElementById('aiCategory').value;
+                const tagsRaw = document.getElementById('aiTags').value.trim();
+                const description = document.getElementById('aiDesc').value.trim();
+
+                if (!name || !url || !description) return;
+                if (!/^https?:\/\//i.test(url)) {
+                    url = 'https://' + url;
+                }
+
+                const tags = tagsRaw
+                    ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean)
+                    : ['Kustom'];
+
+                const newTool = {
+                    id: 'custom-' + Date.now(),
+                    name,
+                    url,
+                    category,
+                    tags,
+                    description,
+                    isNew: true,
+                    isCustom: true
+                };
+
+                customTools.unshift(newTool);
+                saveCustomTools();
+                closeAddModal();
+                renderCategories();
+                renderGrid();
+                showToast(`"${name}" berhasil ditambahkan!`);
+            });
+
+            // Modal Konfirmasi Hapus AI Kustom
+            document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
+            document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+                if (!pendingDeleteId) return;
+                customTools = customTools.filter(t => t.id !== pendingDeleteId);
+                favorites = favorites.filter(fid => fid !== pendingDeleteId);
+                saveCustomTools();
+                saveFavorites();
+                closeDeleteModal();
+                renderCategories();
+                renderGrid();
+                showToast('AI kustom berhasil dihapus');
+            });
+
+            // Tombol Unduh HTML (menyertakan AI kustom yang ditambahkan pengguna)
+            document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+                try {
+                    let htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                    // Suntikkan customTools terbaru ke dalam blok EMBEDDED_CUSTOM_TOOLS
+                    const customJson = JSON.stringify(customTools);
+                    htmlContent = htmlContent.replace(
+                        /\/\*EMBEDDED_CUSTOM_START\*\/[\s\S]*?\/\*EMBEDDED_CUSTOM_END\*\//,
+                        `/*EMBEDDED_CUSTOM_START*/\n        const EMBEDDED_CUSTOM_TOOLS = ${customJson};\n        /*EMBEDDED_CUSTOM_END*/`
+                    );
+
+                    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'dashboard-ai-video-52-tools.html';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast('File HTML mandiri berhasil diunduh!');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal mengunduh file HTML.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
